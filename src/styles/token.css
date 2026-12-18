@@ -1,0 +1,91 @@
+/* ============================================================
+   RouteScope design tokens
+   L1 primitives → L2 semantic → L3 Calcite bridge
+   ============================================================ */
+
+/* ---------- L1: Primitives ---------- */
+:root {
+  --rs-teal-300: #3cc4cf;
+  --rs-teal-400: #2fafb9;
+  --rs-teal-500: #27979f;
+  --rs-teal-700: #0b6e78;
+  --rs-teal-800: #095a62;
+  --rs-teal-900: #07464d;
+
+  --rs-gray-0: #ffffff;
+  --rs-gray-50: #f7f7f7;
+  --rs-gray-200: #dedede;
+  --rs-gray-300: #c4c4c4;
+  --rs-gray-600: #595959;
+  --rs-gray-700: #3d3d3d;
+  --rs-gray-850: #242424;
+  --rs-gray-900: #1a1a1a;
+  --rs-gray-950: #141414;
+
+  /* Spacing: 4px scale */
+  --rs-space-1: 0.25rem;
+  --rs-space-2: 0.5rem;
+  --rs-space-3: 0.75rem;
+  --rs-space-4: 1rem;
+  --rs-space-6: 1.5rem;
+  --rs-space-8: 2rem;
+
+  --rs-radius-sm: 4px;
+  --rs-radius-md: 8px;
+  --rs-radius-pill: 999px;
+
+  --rs-font-family: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --rs-font-size-sm: 0.875rem;
+  --rs-font-size-md: 1rem;
+  --rs-font-size-lg: 1.25rem;
+  --rs-line-height: 1.5;
+
+  --rs-shadow-1: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+/* ---------- L2: Semantic (light = default) ---------- */
+:root,
+.calcite-mode-light {
+  --rs-color-brand: var(--rs-teal-700);
+  --rs-color-brand-hover: var(--rs-teal-800);
+  --rs-color-brand-press: var(--rs-teal-900);
+  --rs-color-background: var(--rs-gray-50);
+  --rs-color-surface: var(--rs-gray-0);
+  --rs-color-border: var(--rs-gray-200);
+  --rs-color-text-1: var(--rs-gray-950);
+  --rs-color-text-2: var(--rs-gray-600);
+
+  /* Data-viz: one color per SiteCategory (used by map renderer + legend) */
+  --rs-color-cat-transit-hub: #2563eb;
+  --rs-color-cat-downtown-core: #9333ea;
+  --rs-color-cat-employment-center: #d97706;
+  --rs-color-cat-retail-corridor: #db2777;
+  --rs-color-cat-campus: #059669;
+}
+
+.calcite-mode-dark {
+  --rs-color-brand: var(--rs-teal-300);
+  --rs-color-brand-hover: var(--rs-teal-400);
+  --rs-color-brand-press: var(--rs-teal-500);
+  --rs-color-background: var(--rs-gray-900);
+  --rs-color-surface: var(--rs-gray-850);
+  --rs-color-border: var(--rs-gray-700);
+  --rs-color-text-1: #f5f5f5;
+  --rs-color-text-2: var(--rs-gray-300);
+}
+
+/* ---------- L3: Calcite bridge ----------
+   Re-declared on every mode selector ON PURPOSE (see note below). */
+:root,
+.calcite-mode-light,
+.calcite-mode-dark {
+  --calcite-color-brand: var(--rs-color-brand);
+  --calcite-color-brand-hover: var(--rs-color-brand-hover);
+  --calcite-color-brand-press: var(--rs-color-brand-press);
+  --calcite-color-background: var(--rs-color-background);
+  --calcite-color-foreground-1: var(--rs-color-surface);
+  --calcite-color-text-1: var(--rs-color-text-1);
+  --calcite-color-text-2: var(--rs-color-text-2);
+  --calcite-color-border-1: var(--rs-color-border);
+  --calcite-font-family: var(--rs-font-family);
+}
