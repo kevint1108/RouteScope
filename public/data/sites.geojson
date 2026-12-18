@@ -38,7 +38,7 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-117.1960, 34.0575] },
+      "geometry": { "type": "Point", "coordinates": [-117.196, 34.0575] },
       "properties": {
         "site_id": "RS-RED-002",
         "name": "New York Street Tech Corridor",
