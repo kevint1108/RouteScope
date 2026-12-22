@@ -8,7 +8,9 @@ export interface MappingIssue {
 }
 
 export interface SiteLoadResult {
+  /** Sites that passed validation AND match the query. */
   readonly sites: readonly Site[];
+  /** Features rejected by validation across the WHOLE dataset (not affected by the query). */
   readonly issues: readonly MappingIssue[];
 }
 

@@ -15,3 +15,6 @@ export type { SiteServiceErrorKind } from './SiteServiceError';
 export function createSiteService(): SiteService {
   return new LocalGeoJsonSiteService();
 }
+
+/** App-wide singleton so the service's cache is shared by every component. */
+export const siteService: SiteService = createSiteService();
