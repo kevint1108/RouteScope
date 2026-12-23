@@ -11,13 +11,35 @@ export interface LocalGeoJsonSiteServiceOptions {
   readonly fetchFn?: typeof fetch;
 }
 
+/** Reject as soon as `signal` aborts, otherwise settle with `promise`. */
+function raceWithAbort<T>(promise: Promise<T>, signal: AbortSignal | undefined): Promise<T> {
+  if (!signal) return promise;
+  if (signal.aborted) {
+    return Promise.reject(new SiteServiceError('aborted', 'Site request was aborted'));
+  }
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = (): void => {
+      reject(new SiteServiceError('aborted', 'Site request was aborted'));
+    };
+    signal.addEventListener('abort', onAbort, { once: true });
+    promise.then(resolve, reject).finally(() => {
+      signal.removeEventListener('abort', onAbort);
+    });
+  });
+}
+
 /**
  * Loads sites from a static GeoJSON file over HTTP — same async shape as a REST
  * endpoint, so swapping to an ArcGIS FeatureLayer touches only this layer.
+ *
+ * The file is fetched and mapped ONCE, then cached; each getSites() call only
+ * re-filters. A caller's AbortSignal cancels *that caller's wait*, not the shared
+ * download, so one unmounting component can't poison the cache for everyone else.
  */
 export class LocalGeoJsonSiteService implements SiteService {
   readonly #url: string;
   readonly #fetch: typeof fetch;
+  #cache: Promise<SiteLoadResult> | undefined;
 
   constructor(options: LocalGeoJsonSiteServiceOptions = {}) {
     this.#url = options.url ?? `${import.meta.env.BASE_URL}data/sites.geojson`;
@@ -25,21 +47,30 @@ export class LocalGeoJsonSiteService implements SiteService {
   }
 
   async getSites(query: SiteQuery = {}, signal?: AbortSignal): Promise<SiteLoadResult> {
-    const json = await this.#fetchJson(signal);
-    const { sites, issues } = mapFeatureCollection(json);
+    const { sites, issues } = await raceWithAbort(this.#loadAll(), signal);
     return { sites: filterSites(sites, query), issues };
   }
 
-  async #fetchJson(signal: AbortSignal | undefined): Promise<unknown> {
+  /** Drop the cache so the next call re-downloads (e.g. a "Retry" button). */
+  invalidate(): void {
+    this.#cache = undefined;
+  }
+
+  #loadAll(): Promise<SiteLoadResult> {
+    this.#cache ??= this.#fetchJson()
+      .then(mapFeatureCollection)
+      .catch((error: unknown) => {
+        this.#cache = undefined; // never cache a failure — allow retry
+        throw error;
+      });
+    return this.#cache;
+  }
+
+  async #fetchJson(): Promise<unknown> {
     let response: Response;
     try {
-      // RequestInit.signal is `AbortSignal | null`; with exactOptionalPropertyTypes
-      // we may not pass `undefined`, so map it to `null`.
-      response = await this.#fetch(this.#url, { signal: signal ?? null });
+      response = await this.#fetch(this.#url);
     } catch (error) {
-      if (signal?.aborted === true) {
-        throw new SiteServiceError('aborted', 'Site request was aborted', { cause: error });
-      }
       throw new SiteServiceError('network', `Network error while loading ${this.#url}`, {
         cause: error,
       });
