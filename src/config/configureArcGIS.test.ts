@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const fakeConfig = vi.hoisted(() => ({
   applicationName: '',
   apiKeys: {},
+  request: { useIdentity: true },
 }));
 vi.mock('@arcgis/core/config.js', () => ({ default: fakeConfig }));
 
@@ -15,6 +16,7 @@ describe('configureArcGIS', () => {
   beforeEach(() => {
     fakeConfig.applicationName = '';
     fakeConfig.apiKeys = {};
+    fakeConfig.request.useIdentity = true;
   });
 
   it('applies a valid key to basemapStyles only and returns "ok"', () => {
@@ -30,5 +32,11 @@ describe('configureArcGIS', () => {
 
     expect(result.status).toBe('missing');
     expect(fakeConfig.apiKeys).toEqual({});
+  });
+
+  it('turns off the ArcGIS sign-in dialog, because the app is public', () => {
+    configureArcGIS(REAL_LOOKING_KEY);
+
+    expect(fakeConfig.request.useIdentity).toBe(false);
   });
 });

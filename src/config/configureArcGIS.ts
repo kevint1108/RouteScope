@@ -17,6 +17,8 @@ export function configureArcGIS(
   const result = resolveArcgisApiKey(rawKey);
 
   esriConfig.applicationName = 'RouteScope';
+  // Public app: a rejected key must surface as an error, not as a sign-in dialog.
+  esriConfig.request.useIdentity = false;
   if (result.status === 'ok') {
     esriConfig.apiKeys.basemapStyles = result.apiKey;
   }
