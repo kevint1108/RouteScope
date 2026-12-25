@@ -1,3 +1,6 @@
+/// <reference types="@arcgis/map-components/types/react" />
+/// <reference types="@esri/calcite-components/types/react" />
+
 /**
  * Typed environment variables (augments Vite's ImportMetaEnv).
  * Only variables prefixed with VITE_ are exposed to browser code — and they end up
