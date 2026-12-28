@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/tokens.css';
 import './index.css';
+import './components/rs-metric-chip/RsMetricChip';
 import App from './App';
 import { configureArcGIS } from './config/configureArcGIS';
 
