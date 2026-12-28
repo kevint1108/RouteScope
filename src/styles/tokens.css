@@ -72,6 +72,11 @@
   --rs-color-border: var(--rs-gray-700);
   --rs-color-text-1: #f5f5f5;
   --rs-color-text-2: var(--rs-gray-300);
+  --rs-color-cat-transit-hub: #60a5fa;
+  --rs-color-cat-downtown-core: #c084fc;
+  --rs-color-cat-employment-center: #fbbf24;
+  --rs-color-cat-retail-corridor: #f472b6;
+  --rs-color-cat-campus: #34d399;
 }
 
 /* ---------- L3: Calcite bridge ----------
