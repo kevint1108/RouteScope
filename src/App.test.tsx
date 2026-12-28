@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // jsdom has no WebGL and cannot run the real Calcite elements, so both are replaced.
@@ -30,4 +30,16 @@ describe('App', () => {
       expect(screen.queryByText('Copy .env.example to .env.local')).not.toBeNull();
     },
   );
+
+  it('switches between light and dark mode', () => {
+    const { container } = render(<App arcgis={{ status: 'ok', apiKey: 'test-key' }} />);
+    const button = container.querySelector('calcite-action');
+    if (!button) throw new Error('Theme button not found');
+
+    fireEvent.click(button);
+    expect(document.documentElement.classList.contains('calcite-mode-dark')).toBe(true);
+
+    fireEvent.click(button);
+    expect(document.documentElement.classList.contains('calcite-mode-dark')).toBe(false);
+  });
 });

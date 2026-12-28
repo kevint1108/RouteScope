@@ -1,0 +1,22 @@
+.map-legend {
+  margin: 0;
+  padding: var(--rs-space-3);
+  list-style: none;
+  font-size: var(--rs-font-size-sm);
+  color: var(--rs-color-text-1);
+  background-color: var(--rs-color-surface);
+  border-radius: var(--rs-radius-sm);
+  box-shadow: var(--rs-shadow-1);
+}
+
+.map-legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--rs-space-2);
+}
+
+.map-legend__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}

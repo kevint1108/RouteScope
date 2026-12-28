@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './config/calciteComponents';
 import type { ArcgisApiKeyStatus } from './config/arcgisApiKey';
 import { SiteMap } from './features/map/components/SiteMap';
@@ -7,6 +8,14 @@ interface AppProps {
 }
 
 function App({ arcgis }: AppProps) {
+  const [isDark, setIsDark] = useState(false);
+
+  function toggleTheme() {
+    const next = !isDark;
+    document.documentElement.classList.toggle('calcite-mode-dark', next);
+    setIsDark(next);
+  }
+
   return (
     <calcite-shell>
       <calcite-navigation slot="header">
@@ -15,10 +24,16 @@ function App({ arcgis }: AppProps) {
           heading="RouteScope"
           description="Redlands, San Bernardino, Riverside"
         />
+        <calcite-action
+          slot="content-end"
+          icon={isDark ? 'brightness' : 'moon'}
+          text={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          onClick={toggleTheme}
+        />
       </calcite-navigation>
 
       {arcgis.status === 'ok' ? (
-        <SiteMap />
+        <SiteMap isDark={isDark} />
       ) : (
         <calcite-notice open kind="warning" icon="key">
           <div slot="title">The map needs an ArcGIS API key</div>
