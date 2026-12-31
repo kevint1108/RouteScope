@@ -61,6 +61,8 @@
   --rs-color-cat-employment-center: #d97706;
   --rs-color-cat-retail-corridor: #db2777;
   --rs-color-cat-campus: #059669;
+  --rs-color-tone-positive: #047857;
+  --rs-color-tone-warning: #b45309;
 }
 
 .calcite-mode-dark {
@@ -77,6 +79,8 @@
   --rs-color-cat-employment-center: #fbbf24;
   --rs-color-cat-retail-corridor: #f472b6;
   --rs-color-cat-campus: #34d399;
+  --rs-color-tone-positive: #34d399;
+  --rs-color-tone-warning: #fbbf24;
 }
 
 /* ---------- L3: Calcite bridge ----------

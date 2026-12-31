@@ -2,6 +2,7 @@ import { useState } from 'react';
 import './config/calciteComponents';
 import type { ArcgisApiKeyStatus } from './config/arcgisApiKey';
 import { SiteMap } from './features/map/components/SiteMap';
+import { SiteList } from './features/sites/components/SiteList';
 
 interface AppProps {
   readonly arcgis: ArcgisApiKeyStatus;
@@ -31,6 +32,11 @@ function App({ arcgis }: AppProps) {
           onClick={toggleTheme}
         />
       </calcite-navigation>
+      <calcite-shell-panel slot="panel-end">
+        <calcite-panel heading="Sites">
+          <SiteList />
+        </calcite-panel>
+      </calcite-shell-panel>
 
       {arcgis.status === 'ok' ? (
         <SiteMap isDark={isDark} />
