@@ -8,6 +8,10 @@ vi.mock('./features/map/components/SiteMap', () => ({
   SiteMap: () => <div data-testid="site-map" />,
 }));
 
+vi.mock('./features/sites/components/SiteList', () => ({
+  SiteList: () => <div data-testid="site-list" />,
+}));
+
 const { default: App } = await import('./App');
 
 describe('App', () => {

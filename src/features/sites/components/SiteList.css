@@ -1,0 +1,20 @@
+.site-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-list__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rs-space-2);
+  padding: var(--rs-space-4);
+  border-bottom: 1px solid var(--rs-color-border);
+}
+
+.site-list__name {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--rs-font-size-md);
+  color: var(--rs-color-text-1);
+}
